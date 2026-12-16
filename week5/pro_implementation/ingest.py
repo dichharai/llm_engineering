@@ -19,9 +19,10 @@ embedding_model = "text-embedding-3-large"
 KNOWLEDGE_BASE_PATH = Path(__file__).parent.parent / "knowledge-base"
 AVERAGE_CHUNK_SIZE = 100
 wait = wait_exponential(multiplier=1, min=10, max=240)
+BATCH_SIZE = 2048
 
 
-WORKERS = 3
+WORKERS = 6
 
 openai = OpenAI()
 
@@ -33,7 +34,7 @@ class Result(BaseModel):
 
 class Chunk(BaseModel):
     headline: str = Field(
-        description="A brief heading for this chunk, typically a few words, that is most likely to be surfaced in a query",
+        description="A brief heading for this chunk, typically a few words, that is most likely to be surfaced in a query"
     )
     summary: str = Field(
         description="A few sentences summarizing the content of this chunk to answer common questions"
@@ -81,7 +82,7 @@ The document has been retrieved from: {document["source"]}
 A chatbot will use these chunks to answer questions about the company.
 You should divide up the document as you see fit, being sure that the entire document is returned across the chunks - don't leave anything out.
 This document should probably be split into at least {how_many} chunks, but you can have more or less as appropriate, ensuring that there are individual chunks to answer specific questions.
-There should be overlap between the chunks as appropriate; typically about 25% overlap or about 50 words, so you have the same text in multiple chunks for best retrieval results.
+There should be overlap between the chunks as appropriate; typically about 25% overlap or about 125 words, so you have the same text in multiple chunks for best retrieval results.
 
 For each chunk, you should provide a headline, a summary, and the original text of the chunk.
 Together your chunks should represent the entire document with overlap.
@@ -127,8 +128,18 @@ def create_embeddings(chunks):
         chroma.delete_collection(collection_name)
 
     texts = [chunk.page_content for chunk in chunks]
-    emb = openai.embeddings.create(model=embedding_model, input=texts).data
-    vectors = [e.embedding for e in emb]
+
+    all_embeddings = []
+    for i in range(0, len(texts), BATCH_SIZE):
+        batch = texts[i: i+BATCH_SIZE]
+        # call the OpenAI API for the current batch
+        response = openai.embeddings.create(model=embedding_model, input=batch)
+        all_embeddings.extend(response.data)
+
+
+    # emb = openai.embeddings.create(model=embedding_model, input=texts).data
+    # vectors = [e.embedding for e in emb]
+    vectors = [e.embedding for e in all_embeddings]
 
     collection = chroma.get_or_create_collection(collection_name)
 

@@ -16,5 +16,23 @@
     },
     "estimate": 930.8824204895075,
     "discount": 225.88242048950747
+  },
+  {
+    "deal": {
+      "product_description": "The Samsung M80H is a 4K UHD smart TV with a Mini LED backlight, HDR10+ support, and image upscaling. It has a 144Hz refresh rate with FreeSync Premium, three HDMI ports supporting 4K at 144Hz, and built-in Alexa and Bixby voice assistants. It is available in 55-, 65-, 75-, and 85-inch screen sizes.",
+      "price": 400.0,
+      "url": "https://www.dealnews.com/Samsung-M80-H-4-K-HDR-144-Hz-Mini-LED-UHD-Smart-TV-for-From-400-free-next-day-delivery/22428102.html?iref=rss-c142"
+    },
+    "estimate": 986.8596696777345,
+    "discount": 586.8596696777345
+  },
+  {
+    "deal": {
+      "product_description": "The KYY portable laptop screen extender adds two 15.6-inch 1080p IPS displays to compatible 12- to 17-inch laptops, creating a three-screen workstation. Its aluminum-alloy body connects through a single USB-C or USB-A cable, and the screens rotate 360 degrees for portrait, mirrored, or extended layouts. It supports Windows, macOS, and Android with a required driver installation.",
+      "price": 199.0,
+      "url": "https://www.dealnews.com/products/KYY/KYY-15-6-1080-p-Portable-Triple-Laptop-Screen-Extender/499021.html?iref=rss-c39"
+    },
+    "estimate": 296.23110942077636,
+    "discount": 97.23110942077636
   }
 ]

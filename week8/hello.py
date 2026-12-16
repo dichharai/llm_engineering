@@ -1,3 +1,6 @@
+import os
+os.environ["MODAL_IMAGE_BUILDER_VERSION"] = "2025.06"
+
 import modal
 from modal import Image
 
